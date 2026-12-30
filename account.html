@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C0C0E" />
+  <title>Account Information — Renlo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="account" data-title="Account Info">
+  <main>
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[#F59E0B]">User Portal</div>
+          <h1 class="text-3xl font-extrabold tracking-tight mt-0.5">Account Information</h1>
+        </div>
+        <button id="signOutBtn" type="button" class="hidden r-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Sign Out</button>
+      </div>
+
+      <div id="accountError" class="hidden rounded-2xl p-3.5 text-xs font-semibold bg-[#F43F5E]/15 text-[#FDA4AF] border border-[#F43F5E]/35" role="alert"></div>
+
+      <!-- Signed-out Gate -->
+      <div id="signedOutCard" class="hidden r-hero-panel rounded-3xl p-7 text-center space-y-4">
+        <h2 class="text-lg font-extrabold">Sign in to view your Renlo account</h2>
+        <p class="text-sm r-muted max-w-md mx-auto">Access your login details, active Pro subscription status, and 1-click JSON/CSV data export.</p>
+        <a href="login.html?next=account.html" class="r-btn-primary inline-block px-6 py-3 rounded-2xl text-xs font-extrabold">Sign In to Renlo</a>
+      </div>
+
+      <!-- Signed-in Account View -->
+      <div id="accountView" class="hidden space-y-5">
+        <div class="r-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider r-muted">Login &amp; Profile</h2>
+            <span id="accPlanBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F59E0B]/20 text-[#FCD34D]">Renlo Free</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="r-raised rounded-2xl p-4">
+              <div class="text-[11px] r-muted">Email Address</div>
+              <div id="accEmail" class="font-bold mt-1 break-all">—</div>
+            </div>
+            <div class="r-raised rounded-2xl p-4">
+              <div class="text-[11px] r-muted">Sign-In Method</div>
+              <div id="accProvider" class="font-bold mt-1 capitalize">—</div>
+            </div>
+            <div class="r-raised rounded-2xl p-4">
+              <div class="text-[11px] r-muted">Account ID</div>
+              <div id="accId" class="font-mono text-xs mt-1 truncate">—</div>
+            </div>
+            <div class="r-raised rounded-2xl p-4">
+              <div class="text-[11px] r-muted">Privacy Status</div>
+              <div class="font-bold text-[#4ADE80] mt-1">Zero Bank Link · Encrypted</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Your Data -->
+        <div class="r-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-extrabold">Export Your Vault Data</h2>
+            <p class="text-xs r-muted mt-1">Download a portable copy of your renewals, UPI mandates, and warranty records anytime.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="exportJsonBtn" type="button" class="r-btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Export JSON</button>
+            <button id="exportCsvBtn" type="button" class="r-btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="rounded-3xl p-6 border border-[#F43F5E]/35 bg-[#F43F5E]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Delete Account &amp; Data</h2>
+            <p class="text-xs text-[#FDA4AF] mt-1">Permanently erase your Renlo account, renewals, and uploaded warranty invoices.</p>
+          </div>
+          <a href="delete-account.html" class="r-btn-danger px-5 py-2.5 rounded-xl text-xs font-extrabold text-center shrink-0">Delete Account</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+  window.RenloAuth.getUser()
+    .then((u) => {
+      if (!u) {
+        document.getElementById("signedOutCard").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("accountView").classList.remove("hidden");
+      document.getElementById("signOutBtn").classList.remove("hidden");
+      document.getElementById("accEmail").textContent = u.email;
+      document.getElementById("accProvider").textContent = u.provider;
+      document.getElementById("accId").textContent = u.id;
+      document.getElementById("accPlanBadge").textContent = u.plan;
+    })
+    .catch(() => {
+      document.getElementById("signedOutCard").classList.remove("hidden");
+    });
+
+  document.getElementById("signOutBtn").addEventListener("click", async () => {
+    try {
+      await window.RenloAuth.signOut();
+      window.location.href = window.RenloLayout.withEmbed("login.html");
+    } catch (err) {
+      const errBox = document.getElementById("accountError");
+      errBox.textContent = err.message || "Could not sign out. Please try again.";
+      errBox.classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => window.RenloAuth.exportData("json"));
+  document.getElementById("exportCsvBtn").addEventListener("click", () => window.RenloAuth.exportData("csv"));
+</script>
+</body>
+</html>

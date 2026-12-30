@@ -1,0 +1,221 @@
+/* Renlo — Graphite Amber (Raycast x Things) Design Tokens */
+:root {
+  color-scheme: dark;
+  --canvas: #0C0C0E;
+  --card: #161619;
+  --raised: #202025;
+  --border: rgba(255, 255, 255, 0.09);
+
+  --primary: #F59E0B;
+  --primary-2: #FCD34D;
+  --primary-text: #140E02;
+  --primary-glow: rgba(245, 158, 11, 0.30);
+
+  --warn: #FCD34D;
+  --danger: #F43F5E;
+  --positive: #4ADE80;
+
+  --text: #FAFAFA;
+  --muted: #9898A6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--canvas);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.r-card) {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+:where(.r-raised) {
+  background-color: var(--raised);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.r-border {
+  border-color: var(--border);
+}
+
+.r-muted {
+  color: var(--muted);
+}
+
+.r-btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  color: var(--primary-text);
+  box-shadow: 0 10px 26px -8px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.15s ease, filter 0.18s ease, box-shadow 0.2s ease;
+}
+
+.r-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.r-btn-primary:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.r-btn-secondary {
+  background-color: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.r-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background-color: #26262C;
+}
+
+.r-btn-danger {
+  background-color: rgba(244, 63, 94, 0.14);
+  color: #FDA4AF;
+  border: 1px solid rgba(244, 63, 94, 0.42);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.r-btn-danger:hover {
+  background-color: #E11D48;
+  color: #FFFFFF;
+}
+
+.r-hero-panel {
+  background:
+    radial-gradient(circle at 86% 12%, var(--primary-glow) 0%, transparent 56%),
+    linear-gradient(160deg, var(--raised) 0%, var(--card) 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.r-input {
+  width: 100%;
+  background-color: var(--raised);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.r-input::placeholder {
+  color: #8E8E9E;
+}
+
+.r-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* FAQ accordion indicator */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Legal Prose */
+.legal-prose h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.015em;
+}
+
+.legal-prose p, .legal-prose li {
+  color: #C4C4CF;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.legal-prose li + li {
+  margin-top: 0.35rem;
+}
+
+/* App Embed Mode (?embed=app) — hides marketing chrome inside mobile WebViews */
+body.embed-app #siteHeader,
+body.embed-app #siteFooter,
+body.embed-app .marketing-only {
+  display: none !important;
+}
+
+body.embed-app #appEmbedBar {
+  display: flex !important;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+body.embed-app main {
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
