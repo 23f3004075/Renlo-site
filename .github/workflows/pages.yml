@@ -18,13 +18,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            clone --depth 1 --branch "$REF_NAME" "https://github.com/${REPO}.git" src
 
       - name: Stage static site files
         run: |
           mkdir -p _site
-          cp -r assets css js *.html .nojekyll _site/
+          cp -r src/assets src/css src/js src/*.html src/.nojekyll _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
