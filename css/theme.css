@@ -1,19 +1,19 @@
-/* Renlo — Graphite Amber (Raycast x Things) Design Tokens */
+/* Renlo — Carbon Electric (Linear x Copilot) Design Tokens */
 :root {
   color-scheme: dark;
-  --canvas: #0C0C0E;
-  --card: #161619;
-  --raised: #202025;
-  --border: rgba(255, 255, 255, 0.09);
+  --canvas: #09090B;
+  --card: #131317;
+  --raised: #1C1C22;
+  --border: rgba(255, 255, 255, 0.08);
 
-  --primary: #F59E0B;
-  --primary-2: #FCD34D;
-  --primary-text: #140E02;
-  --primary-glow: rgba(245, 158, 11, 0.30);
+  --primary: #7C6BFF;
+  --primary-2: #A78BFA;
+  --primary-text: #FFFFFF;
+  --primary-glow: rgba(124, 107, 255, 0.34);
 
-  --warn: #FCD34D;
-  --danger: #F43F5E;
-  --positive: #4ADE80;
+  --warn: #F59E0B;
+  --danger: #FF4D6D;
+  --positive: #22D3A6;
 
   --text: #FAFAFA;
   --muted: #9898A6;
@@ -75,7 +75,7 @@ main {
 .r-btn-primary {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
   color: var(--primary-text);
-  box-shadow: 0 10px 26px -8px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  box-shadow: 0 10px 26px -8px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition: transform 0.15s ease, filter 0.18s ease, box-shadow 0.2s ease;
 }
 
@@ -97,13 +97,13 @@ main {
 
 .r-btn-secondary:hover {
   border-color: rgba(255, 255, 255, 0.18);
-  background-color: #26262C;
+  background-color: #24242C;
 }
 
 .r-btn-danger {
-  background-color: rgba(244, 63, 94, 0.14);
+  background-color: rgba(255, 77, 109, 0.14);
   color: #FDA4AF;
-  border: 1px solid rgba(244, 63, 94, 0.42);
+  border: 1px solid rgba(255, 77, 109, 0.42);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -117,7 +117,7 @@ main {
     radial-gradient(circle at 86% 12%, var(--primary-glow) 0%, transparent 56%),
     linear-gradient(160deg, var(--raised) 0%, var(--card) 100%);
   border: 1px solid var(--border);
-  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .r-input {
@@ -138,7 +138,7 @@ main {
 
 .r-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+  box-shadow: 0 0 0 3px rgba(124, 107, 255, 0.20);
 }
 
 a:focus-visible,

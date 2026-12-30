@@ -1,6 +1,6 @@
 # Renlo Website
 
-Static, zero-build marketing, support, legal, and account portal for **Renlo** (renewal, UPI AutoPay & warranty vault). Designed with the **Graphite Amber** theme and `?embed=app` mode for mobile WebView / Custom Tab rendering.
+Static, zero-build marketing, support, legal, and account portal for **Renlo** (renewal, UPI AutoPay & warranty vault). Designed with the **Carbon Electric** theme and `?embed=app` mode for mobile WebView / Custom Tab rendering.
 
 ## Files
 
@@ -12,6 +12,7 @@ Static, zero-build marketing, support, legal, and account portal for **Renlo** (
 - `privacy.html` — Privacy Policy
 - `terms.html` — Terms of Service
 - `refunds.html` — Refund & Cancellation Policy
+- `splash.html` — Branded app/web splash screen with auto-fade and reduced-motion support
 - `css/theme.css` — Shared design tokens and embed-mode styles
 - `js/layout.js` — Shared header, footer, logo, mobile drawer, and `?embed=app` helper
 - `js/auth.js` — Supabase Auth wrapper with localStorage demo fallback
